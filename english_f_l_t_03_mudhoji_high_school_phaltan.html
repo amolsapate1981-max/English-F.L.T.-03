@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English F.L.T. 03 - MUDHOJI HIGH SCHOOL PHALTAN</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari for Marathi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #ffe4ec;
+      background-image: radial-gradient(#f8b4c9 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      color: #1f111c;
+    }
+    .pink-card {
+      background-color: #fff5f8;
+      border: 1.5px solid #f4bfd2;
+    }
+    .option-label {
+      transition: all 0.15s ease-in-out;
+    }
+    .option-label:hover {
+      background-color: #ffe4ec;
+      border-color: #d9468f;
+    }
+    input[type="radio"]:checked + span,
+    input[type="checkbox"]:checked + span {
+      font-weight: 700;
+      color: #831843;
+    }
+    .option-label:has(input:checked) {
+      background-color: #fce7f3;
+      border-color: #be185d;
+      box-shadow: 0 0 0 1px #be185d;
+    }
+    /* Crossword styling */
+    .cw-cell {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .cw-box {
+      background: #ffffff;
+      border: 1.5px solid #2c1623;
+      color: #1a1a2e;
+    }
+    .cw-missing {
+      background: #fde047;
+      border: 2px dashed #be185d;
+      color: #831843;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .pink-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-3 sm:px-6">
+  <div class="max-w-4xl mx-auto space-y-5">
+
+    <!-- Header / Branding Card -->
+    <header class="pink-card rounded-2xl shadow-md p-5 sm:p-7 text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-500 via-rose-500 to-fuchsia-600"></div>
+      <p class="text-xs sm:text-sm font-bold tracking-widest uppercase text-rose-800 mb-1">
+        Scholarship Practice Test
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1a1a2e] tracking-tight">
+        MUDHOJI HIGH SCHOOL PHALTAN
+      </h1>
+      <div class="mt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <span class="inline-block bg-pink-200 text-[#2c1623] font-bold px-4 py-1 rounded-full text-sm sm:text-base border border-pink-300">
+          English F.L.T. 03
+        </span>
+        <span class="inline-block bg-rose-100 text-[#2c1623] font-bold px-4 py-1 rounded-full text-sm sm:text-base border border-rose-300">
+          Standard - Seven
+        </span>
+      </div>
+      <div class="mt-4 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold text-[#3b1c2e]">
+        <span>Total Questions: 25</span>
+        <span>•</span>
+        <span>Total Marks: 50 (2 marks each)</span>
+        <span>•</span>
+        <span>Subject: English (Third Language)</span>
+      </div>
+    </header>
+
+    <!-- Student Info Card -->
+    <section id="student-info-section" class="pink-card rounded-2xl shadow-sm p-5">
+      <h2 class="text-base sm:text-lg font-bold text-[#2c1623] mb-3 flex items-center gap-2">
+        <span>👤</span> Student Details (विद्यार्थ्याची माहिती)
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="studentName" class="block text-sm font-semibold text-[#2c1623] mb-1">
+            Student's Name (विद्यार्थ्याचे नाव) <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Enter your full name"
+            class="w-full rounded-xl border border-pink-300 bg-white px-4 py-2.5 text-[#111827] font-medium focus:outline-none focus:ring-2 focus:ring-pink-500"
+          />
+        </div>
+        <div>
+          <label for="studentDivision" class="block text-sm font-semibold text-[#2c1623] mb-1">
+            Division (तुकडी) <span class="text-rose-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="studentDivision"
+            placeholder="e.g. A, B, C, D"
+            class="w-full rounded-xl border border-pink-300 bg-white px-4 py-2.5 text-[#111827] font-medium focus:outline-none focus:ring-2 focus:ring-pink-500"
+          />
+        </div>
+      </div>
+      <!-- Inline Validation Message Box (no alert()) -->
+      <div id="validationMsg" class="hidden mt-3 rounded-xl bg-rose-100 border border-rose-400 text-rose-900 px-4 py-2.5 text-sm font-semibold"></div>
+    </section>
+
+    <!-- Instructions Banner -->
+    <div id="instructions-box" class="bg-[#fff0f5] border border-pink-300 rounded-2xl p-4 text-xs sm:text-sm text-[#2c1623] space-y-1">
+      <p class="font-bold text-rose-900">📌 सूचना (Instructions):</p>
+      <ul class="list-disc list-inside space-y-0.5">
+        <li>सर्व 25 प्रश्न सोडवणे आवश्यक आहे. प्रत्येक प्रश्नाला <strong>2 गुण</strong> आहेत (एकूण 50 गुण).</li>
+        <li><strong>Q. 8, Q. 10 आणि Q. 20</strong> या प्रश्नांसाठी <strong>दोन अचूक पर्याय (Choose TWO correct options)</strong> निवडायचे आहेत.</li>
+        <li>टेस्ट सोडवून झाल्यावर खालील <strong>Submit Test</strong> बटणावर क्लिक करा. तुम्हाला तुमचे गुण, स्पष्टीकरण आणि कोणत्या टॉपिकवर भर द्यावा लागेल ते दिसेल.</li>
+      </ul>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quizForm" class="space-y-4">
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Submit Button -->
+      <div class="pink-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div class="text-sm font-semibold text-[#2c1623]">
+          Answered: <span id="answeredCount" class="text-rose-700 font-extrabold">0</span> / 25
+        </div>
+        <button
+          type="button"
+          id="submitBtn"
+          class="w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-700 hover:to-rose-700 text-white font-bold text-base shadow-md active:scale-95 transition"
+        >
+          Submit Test (सबमिट करा)
+        </button>
+      </div>
+    </form>
+
+    <!-- Results & Weak Topic Analysis Dashboard -->
+    <section id="resultsSection" class="hidden space-y-5">
+
+      <!-- Score Summary Card -->
+      <div class="pink-card rounded-2xl shadow-md p-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 via-pink-500 to-fuchsia-600"></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#1a1a2e]">
+          Test Result Dashboard (निकाल)
+        </h2>
+        <div class="mt-3 flex flex-wrap justify-center gap-3 text-sm sm:text-base font-semibold text-[#2c1623]">
+          <span class="bg-white border border-pink-300 px-3 py-1 rounded-lg">
+            Name: <strong id="resName" class="text-rose-900"></strong>
+          </span>
+          <span class="bg-white border border-pink-300 px-3 py-1 rounded-lg">
+            Division: <strong id="resDiv" class="text-rose-900"></strong>
+          </span>
+          <span class="bg-white border border-pink-300 px-3 py-1 rounded-lg">
+            Standard: <strong class="text-rose-900">Seven</strong>
+          </span>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-xl p-4 border border-pink-200 shadow-sm">
+            <p class="text-xs font-bold uppercase text-pink-800">Total Marks</p>
+            <p class="text-3xl font-extrabold text-[#1a1a2e] mt-1"><span id="resScore">0</span><span class="text-lg text-gray-500">/50</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-4 border border-pink-200 shadow-sm">
+            <p class="text-xs font-bold uppercase text-pink-800">Percentage</p>
+            <p class="text-3xl font-extrabold text-rose-700 mt-1"><span id="resPercent">0</span>%</p>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200 shadow-sm">
+            <p class="text-xs font-bold uppercase text-emerald-800">Correct (बरोबर)</p>
+            <p class="text-3xl font-extrabold text-emerald-700 mt-1" id="resCorrect">0</p>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-4 border border-rose-200 shadow-sm">
+            <p class="text-xs font-bold uppercase text-rose-800">Wrong (चूक)</p>
+            <p class="text-3xl font-extrabold text-rose-700 mt-1" id="resWrong">0</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-5 flex flex-wrap justify-center gap-3 no-print">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-5 py-2.5 rounded-xl bg-[#2c1623] hover:bg-[#1a1a2e] text-white font-semibold text-sm shadow transition"
+          >
+            🖨️ Print / Save Result
+          </button>
+          <button
+            type="button"
+            id="retakeBtn"
+            class="px-5 py-2.5 rounded-xl bg-pink-200 hover:bg-pink-300 text-[#2c1623] font-bold text-sm border border-pink-400 transition"
+          >
+            🔄 Retake Test (पुन्हा सोडवा)
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic-wise Performance & Weak Topic Analysis -->
+      <div class="pink-card rounded-2xl shadow-md p-5 sm:p-6">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#1a1a2e] mb-1">
+          📊 Topic-wise Performance (टॉपिकनुसार विश्लेषण)
+        </h3>
+        <p class="text-xs sm:text-sm text-[#4a2538] mb-4">
+          खालील तक्त्यावरून तुम्हाला कोणत्या विभागात जास्त सराव करण्याची गरज आहे हे समजेल.
+        </p>
+
+        <div id="topicBarsContainer" class="space-y-4"></div>
+
+        <!-- Weak Topic Callout Box -->
+        <div id="weakTopicBox" class="mt-5 rounded-xl p-4 border-2"></div>
+      </div>
+
+      <!-- Detailed Answer Review -->
+      <div class="pink-card rounded-2xl shadow-md p-5 sm:p-6">
+        <h3 class="text-lg sm:text-xl font-extrabold text-[#1a1a2e] mb-1">
+          📝 Answer Review & Explanations (उत्तरे व स्पष्टीकरण)
+        </h3>
+        <p class="text-xs sm:text-sm text-[#4a2538] mb-4">
+          प्रत्येक प्रश्नाचे अचूक उत्तर (हिरव्या रंगात) आणि स्पष्टीकरण खाली दिले आहे.
+        </p>
+        <div id="reviewContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs font-medium text-[#5c2d45] py-4 no-print">
+      MUDHOJI HIGH SCHOOL PHALTAN • English F.L.T. 03 • Standard - Seven
+    </footer>
+  </div>
+
+  <script>
+    // Complete dataset of Questions 1 to 25 (Section I: English / Third Language)
+    const questions = [
+      {
+        id: 1,
+        category: "Grammar",
+        topic: "Grammar (Tenses / Subject-Verb Agreement)",
+        multi: false,
+        text: "Choose correct alternative to complete the web.",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-200 rounded-xl p-4 text-center">
+            <div class="inline-block border-2 border-[#2c1623] rounded-lg px-4 py-1.5 font-bold text-[#1a1a2e] bg-pink-50">
+              Aniket always _______ ?
+            </div>
+            <div class="grid grid-cols-4 gap-2 max-w-md mx-auto mt-3 text-xs sm:text-sm font-semibold text-rose-900">
+              <div class="bg-rose-50 border border-rose-200 rounded-lg py-1">Stars</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg py-1">Planets</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg py-1">Moon</div>
+              <div class="bg-rose-50 border border-rose-200 rounded-lg py-1">Sun</div>
+            </div>
+            <div class="mt-3 text-sm font-semibold text-[#2c1623] italic">
+              "Yes, he wants to become an astronomer."
+            </div>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) gazes at" },
+          { val: "2", label: "(2) gaze at" },
+          { val: "3", label: "(3) gazed at" },
+          { val: "4", label: "(4) gaze" }
+        ],
+        correct: ["1"],
+        explanation: "'Aniket' हा तृतीयपुरुषी एकवचनी कर्ता आहे आणि 'always' नेहमीची सवय (Simple Present Tense) दर्शवतो. त्यामुळे क्रियापदाला '-s' लागते — योग्य उत्तर <strong>(1) gazes at</strong>."
+      },
+      {
+        id: 2,
+        category: "Vocabulary",
+        topic: "Vocabulary (Puzzles / Spelling)",
+        multi: false,
+        text: "Complete the crossword puzzle related to study material.",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-200 rounded-xl p-4 flex flex-col items-center">
+            <div class="grid grid-cols-9 gap-1">
+              <!-- Row 1 -->
+              <div class="cw-cell cw-box">E</div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+              <!-- Row 2 -->
+              <div class="cw-cell cw-box">R</div><div class="cw-cell"></div><div class="cw-cell cw-box">S</div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+              <!-- Row 3 -->
+              <div class="cw-cell cw-box">A</div><div class="cw-cell"></div><div class="cw-cell cw-box">C</div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+              <!-- Row 4 -->
+              <div class="cw-cell cw-missing">?</div><div class="cw-cell cw-box">H</div><div class="cw-cell cw-missing">?</div><div class="cw-cell cw-box">R</div><div class="cw-cell cw-missing">?</div><div class="cw-cell cw-box">E</div><div class="cw-cell cw-box">N</div><div class="cw-cell cw-box">E</div><div class="cw-cell cw-box">R</div>
+              <!-- Row 5 -->
+              <div class="cw-cell cw-box">E</div><div class="cw-cell"></div><div class="cw-cell cw-box">L</div><div class="cw-cell"></div><div class="cw-cell cw-box">E</div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+              <!-- Row 6 -->
+              <div class="cw-cell cw-box">R</div><div class="cw-cell"></div><div class="cw-cell cw-box">E</div><div class="cw-cell"></div><div class="cw-cell cw-box">N</div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+            </div>
+            <p class="mt-2 text-xs text-gray-600">Hint: Vertical words are <strong>ERASER</strong>, <strong>SCALE</strong>, <strong>PEN</strong>. Horizontal word is <strong>SHARPENER</strong>.</p>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) A, L, S" },
+          { val: "2", label: "(2) S, P, B" },
+          { val: "3", label: "(3) A, P, N" },
+          { val: "4", label: "(4) S, A, P" }
+        ],
+        correct: ["4"],
+        explanation: "रिकाम्या जागी अनुक्रमे <strong>S, A, P</strong> ही अक्षरे घातल्यास उभे शब्द ERASER, SCALE, PEN आणि आडवा शब्द SHARPENER पूर्ण होतो."
+      },
+      {
+        id: 3,
+        category: "Vocabulary",
+        topic: "Vocabulary (Word Grid / General Knowledge)",
+        multi: false,
+        text: "Find out two milk products from the grid. Choose one alternative.",
+        extraHtml: `
+          <div class="my-3 flex justify-center">
+            <table class="border-collapse bg-white text-center font-mono font-bold text-sm sm:text-base shadow-sm">
+              <tr><td class="border border-[#2c1623] w-8 h-8">A</td><td class="border border-[#2c1623] w-8 h-8">P</td><td class="border border-[#2c1623] w-8 h-8">I</td><td class="border border-[#2c1623] w-8 h-8">F</td><td class="border border-[#2c1623] w-8 h-8">G</td><td class="border border-[#2c1623] w-8 h-8">D</td></tr>
+              <tr><td class="border border-[#2c1623] w-8 h-8">C</td><td class="border border-[#2c1623] w-8 h-8">E</td><td class="border border-[#2c1623] w-8 h-8">F</td><td class="border border-[#2c1623] w-8 h-8">H</td><td class="border border-[#2c1623] w-8 h-8">H</td><td class="border border-[#2c1623] w-8 h-8">I</td></tr>
+              <tr class="bg-pink-100"><td class="border border-[#2c1623] w-8 h-8">B</td><td class="border border-[#2c1623] w-8 h-8">U</td><td class="border border-[#2c1623] w-8 h-8">T</td><td class="border border-[#2c1623] w-8 h-8">T</td><td class="border border-[#2c1623] w-8 h-8">E</td><td class="border border-[#2c1623] w-8 h-8">R</td></tr>
+              <tr><td class="border border-[#2c1623] w-8 h-8">A</td><td class="border border-[#2c1623] w-8 h-8">C</td><td class="border border-[#2c1623] w-8 h-8">C</td><td class="border border-[#2c1623] w-8 h-8">I</td><td class="border border-[#2c1623] w-8 h-8">E</td><td class="border border-[#2c1623] w-8 h-8">C</td></tr>
+              <tr><td class="border border-[#2c1623] w-8 h-8">B</td><td class="border border-[#2c1623] w-8 h-8">I</td><td class="border border-[#2c1623] w-8 h-8">D</td><td class="border border-[#2c1623] w-8 h-8">D</td><td class="border border-[#2c1623] w-8 h-8">E</td><td class="border border-[#2c1623] w-8 h-8">F</td></tr>
+            </table>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) LASSI, BUTTER" },
+          { val: "2", label: "(2) BUTTER, GHEE" },
+          { val: "3", label: "(3) CURD, PANEER" },
+          { val: "4", label: "(4) MILK, GHEE" }
+        ],
+        correct: ["2"],
+        explanation: "तिसऱ्या ओळीत आडवा शब्द <strong>BUTTER</strong> आहे आणि अक्षरांमधून <strong>GHEE</strong> हा दुसरा दुग्धजन्य पदार्थ तयार होतो."
+      },
+      {
+        id: 4,
+        category: "Grammar",
+        topic: "Grammar (Conjunctions)",
+        multi: false,
+        text: "Find the correct conjunction: \"Shreya loves to go on roller coaster, yet she has fear about it.\"",
+        options: [
+          { val: "1", label: "(1) on" },
+          { val: "2", label: "(2) go" },
+          { val: "3", label: "(3) yet" },
+          { val: "4", label: "(4) to" }
+        ],
+        correct: ["3"],
+        explanation: "<strong>'yet'</strong> हे उभयान्वयी अव्यय (Conjunction) आहे, कारण ते दोन परस्परविरोधी वाक्ये/कल्पना जोडते."
+      },
+      {
+        id: 5,
+        category: "Grammar",
+        topic: "Grammar (Adverbs)",
+        multi: false,
+        text: "Choose the pair which is not correct.",
+        extraHtml: `
+          <div class="my-3 flex justify-center">
+            <table class="w-full max-w-md border-collapse bg-white text-sm rounded-lg overflow-hidden shadow-sm">
+              <thead class="bg-pink-200 text-[#2c1623]">
+                <tr><th class="border border-pink-300 px-3 py-1.5">#</th><th class="border border-pink-300 px-3 py-1.5">A</th><th class="border border-pink-300 px-3 py-1.5">B</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="border border-pink-200 px-3 py-1 text-center font-bold">1</td><td class="border border-pink-200 px-3 py-1">Fast</td><td class="border border-pink-200 px-3 py-1">Fastly</td></tr>
+                <tr><td class="border border-pink-200 px-3 py-1 text-center font-bold">2</td><td class="border border-pink-200 px-3 py-1">Beautiful</td><td class="border border-pink-200 px-3 py-1">Beautifully</td></tr>
+                <tr><td class="border border-pink-200 px-3 py-1 text-center font-bold">3</td><td class="border border-pink-200 px-3 py-1">Slow</td><td class="border border-pink-200 px-3 py-1">Slowly</td></tr>
+                <tr><td class="border border-pink-200 px-3 py-1 text-center font-bold">4</td><td class="border border-pink-200 px-3 py-1">Care</td><td class="border border-pink-200 px-3 py-1">Carefully</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) 4" },
+          { val: "2", label: "(2) 2" },
+          { val: "3", label: "(3) 3" },
+          { val: "4", label: "(4) 1" }
+        ],
+        correct: ["4"],
+        explanation: "'Fast' हे विशेषण (Adjective) आणि क्रियाविशेषण (Adverb) दोन्ही आहे. <strong>'Fastly'</strong> असा शब्द इंग्रजीत नाही, त्यामुळे जोडी <strong>1</strong> चुकीची आहे."
+      },
+      {
+        id: 6,
+        category: "Grammar",
+        topic: "Grammar (Sentence Structure)",
+        multi: false,
+        text: "Which is the correct sentence structure for the sentence: 'Leelavati loved maths'.",
+        options: [
+          { val: "1", label: "(1) subject + verb" },
+          { val: "2", label: "(2) verb + subject + object" },
+          { val: "3", label: "(3) subject + verb + object" },
+          { val: "4", label: "(4) subject + verb + object + compliment" }
+        ],
+        correct: ["3"],
+        explanation: "'Leelavati' (Subject / कर्ता) + 'loved' (Verb / क्रियापद) + 'maths' (Object / कर्म). म्हणून योग्य रचना <strong>(3) subject + verb + object</strong>."
+      },
+      {
+        id: 7,
+        category: "Grammar",
+        topic: "Grammar (Types of Sentences)",
+        multi: false,
+        text: "Read the dialogue and find out the number of interrogative sentences in it.",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-200 rounded-xl p-4 text-sm space-y-1 text-[#2c1623]">
+            <p><strong>Hrishikesh :</strong> Hello ! How are you?</p>
+            <p><strong>Aniket :</strong> Oh! What a pleasant surprise!</p>
+            <p><strong>Hrishikesh :</strong> When are you coming my home?</p>
+            <p><strong>Aniket :</strong> Probably next week.</p>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) 2" },
+          { val: "2", label: "(2) 1" },
+          { val: "3", label: "(3) 3" },
+          { val: "4", label: "(4) 4" }
+        ],
+        correct: ["1"],
+        explanation: "या संवादात <strong>2 प्रश्नार्थक वाक्ये</strong> (Interrogative sentences) आहेत: 'How are you?' आणि 'When are you coming my home?'."
+      },
+      {
+        id: 8,
+        category: "Vocabulary",
+        topic: "Vocabulary (Synonyms / Word Meanings)",
+        multi: true,
+        text: "Choose TWO correct alternatives to find out meaning of underlined word: The mother said \"I <u class='font-bold'>forbid</u> you to play outside as it is stormy\".",
+        options: [
+          { val: "1", label: "(1) prohibit" },
+          { val: "2", label: "(2) inform" },
+          { val: "3", label: "(3) allow" },
+          { val: "4", label: "(4) not allow" }
+        ],
+        correct: ["1", "4"],
+        explanation: "'Forbid' म्हणजे एखादी गोष्ट करण्यास मनाई करणे. म्हणून याचे दोन समानार्थी पर्याय <strong>(1) prohibit</strong> आणि <strong>(4) not allow</strong> आहेत."
+      },
+      {
+        id: 9,
+        category: "Grammar",
+        topic: "Grammar (Tenses)",
+        multi: false,
+        text: "Complete the following sentence: I had great fun when I ________ him.",
+        options: [
+          { val: "1", label: "(1) meet" },
+          { val: "2", label: "(2) met" },
+          { val: "3", label: "(3) will meet" },
+          { val: "4", label: "(4) have met" }
+        ],
+        correct: ["2"],
+        explanation: "वाक्याचा पहिला भाग भूतकाळात ('had') आहे, त्यामुळे दुसरा भागही साध्या भूतकाळात (Simple Past Tense) असला पाहिजे — म्हणून <strong>(2) met</strong>."
+      },
+      {
+        id: 10,
+        category: "Grammar",
+        topic: "Grammar (Degrees of Comparison / Adjectives)",
+        multi: true,
+        text: "Choose TWO correct alternatives to complete the sentence: The bucket is ________ than glass.",
+        options: [
+          { val: "1", label: "(1) heavier" },
+          { val: "2", label: "(2) bigger" },
+          { val: "3", label: "(3) longer" },
+          { val: "4", label: "(4) taller" }
+        ],
+        correct: ["1", "2"],
+        explanation: "बादली (bucket) ही ग्लासपेक्षा वजनाने जड (<strong>heavier</strong>) आणि आकाराने मोठी (<strong>bigger</strong>) असते."
+      },
+      {
+        id: 11,
+        category: "Grammar",
+        topic: "Grammar (Modal Auxiliaries)",
+        multi: false,
+        text: "Choose the correct alternative for the underlined phrase: <u class='font-bold'>It is not desirable for them to</u> eat food.",
+        options: [
+          { val: "1", label: "(1) They should" },
+          { val: "2", label: "(2) They can't" },
+          { val: "3", label: "(3) They can" },
+          { val: "4", label: "(4) They shouldn't" }
+        ],
+        correct: ["4"],
+        explanation: "'not desirable' (योग्य नाही / करू नये) यासाठी <strong>'shouldn't'</strong> (नकारात्मक सल्ला) वापरले जाते."
+      },
+      {
+        id: 12,
+        category: "Grammar",
+        topic: "Grammar (Active & Passive Voice)",
+        multi: false,
+        text: "Read the following sentence and choose correct alternative of passive voice: \"The Governor gave him reward.\"",
+        options: [
+          { val: "1", label: "(1) A reward gave him by the Governor." },
+          { val: "2", label: "(2) A reward was given him by the Governor." },
+          { val: "3", label: "(3) He gave governor a reward." },
+          { val: "4", label: "(4) A reward has given him the Governor." }
+        ],
+        correct: ["2"],
+        explanation: "साध्या भूतकाळाचे Passive Voice सूत्र: Object + was/were + V3 + by + Subject. म्हणून <strong>(2) A reward was given him by the Governor.</strong>"
+      },
+      {
+        id: 13,
+        category: "Grammar",
+        topic: "Grammar (Indirect Speech / Infinitive)",
+        multi: false,
+        text: "Student were making a lot of noise in the class. The teacher wanted that the class should be quiet. He urged them ________ and listen to his words.",
+        options: [
+          { val: "1", label: "(1) if they can be quiet." },
+          { val: "2", label: "(2) that to quiet." },
+          { val: "3", label: "(3) to be quiet." },
+          { val: "4", label: "(4) and asked to remain quiet." }
+        ],
+        correct: ["3"],
+        explanation: "'urged them' नंतर infinitive म्हणजेच <strong>'to + क्रियापद' (to be quiet)</strong> येते."
+      },
+      {
+        id: 14,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Passage - Glass)",
+        multi: false,
+        text: "What is meaning of 'brittle'?",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-300 rounded-xl p-4 text-sm text-[#1f111c] leading-relaxed">
+            <p class="font-bold text-rose-900 mb-1">📖 Passage (Q. 14 & 15):</p>
+            Glass is one of the most beautiful substances that we see around us. There are so many things around us that are made from glass such as light bulbs, bottles, jars, marbles etc. How this glass is made? It is made by heating a mixture of clean white sand and chemicals like soda and lime. The mixture is heated in a furnace till it turns into hot, liquid glass. When it cools down, it becomes stiff and hard. Once glass has become cold, it is not possible to shape it. Glass is brittle. That means it breaks easily. It has to be shaped into different articles when it is still hot and soft.
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) liquid" },
+          { val: "2", label: "(2) furnace" },
+          { val: "3", label: "(3) breaks easily" },
+          { val: "4", label: "(4) substances" }
+        ],
+        correct: ["3"],
+        explanation: "उताऱ्यात स्पष्ट लिहिले आहे: 'Glass is brittle. That means it <strong>breaks easily</strong>.'"
+      },
+      {
+        id: 15,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Passage - Glass)",
+        multi: false,
+        text: "Glass is a mixture of ________ components.",
+        options: [
+          { val: "1", label: "(1) 2" },
+          { val: "2", label: "(2) 3" },
+          { val: "3", label: "(3) 4" },
+          { val: "4", label: "(4) 1" }
+        ],
+        correct: ["2"],
+        explanation: "उताऱ्यात 3 घटक सांगितले आहेत: clean white sand (स्वच्छ पांढरी वाळू), soda आणि lime. म्हणून उत्तर <strong>(2) 3</strong>."
+      },
+      {
+        id: 16,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Advertisement)",
+        multi: false,
+        text: "Complete the diagram by observing the given advertisement.",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-300 rounded-xl p-4 text-center">
+            <p class="text-xs font-bold uppercase text-rose-800 mb-2">Advertisement: Niryas (#ShudhAtishudh - 100% vaccinated cattle's products)</p>
+            <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+              <span class="bg-pink-100 border border-pink-300 rounded-full px-3 py-1">Full Cream</span>
+              <span class="bg-pink-100 border border-pink-300 rounded-full px-3 py-1">Tea Special</span>
+              <span class="bg-pink-100 border border-pink-300 rounded-full px-3 py-1">Toned</span>
+              <span class="bg-pink-100 border border-pink-300 rounded-full px-3 py-1">Double toned</span>
+            </div>
+            <div class="my-2 text-lg font-bold text-rose-700">↓</div>
+            <div class="inline-block w-24 h-10 rounded-full border-2 border-[#2c1623] bg-yellow-100 flex items-center justify-center font-extrabold text-lg mx-auto">?</div>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) Types of milk" },
+          { val: "2", label: "(2) Types of ghee" },
+          { val: "3", label: "(3) Types of buttermilk" },
+          { val: "4", label: "(4) Types of dahi" }
+        ],
+        correct: ["1"],
+        explanation: "जाहिरातीतील Full Cream, Tea Special, Toned, Double toned हे सर्व <strong>दुधाचे प्रकार (Types of milk)</strong> आहेत."
+      },
+      {
+        id: 17,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Email / Data Interpretation)",
+        multi: false,
+        text: "On which day most of the messages are received?",
+        extraHtml: `
+          <div class="my-3 overflow-x-auto">
+            <table class="w-full bg-white border border-pink-300 text-xs sm:text-sm rounded-lg overflow-hidden">
+              <thead class="bg-pink-200 text-[#2c1623]">
+                <tr><th class="p-2 text-left border-b border-pink-300">Day / Time</th><th class="p-2 text-center border-b border-pink-300">Number of Emails Received</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="p-2 border-b border-pink-100">Today (unmarked)</td><td class="p-2 text-center border-b border-pink-100 font-bold">4 emails</td></tr>
+                <tr class="bg-rose-50"><td class="p-2 border-b border-pink-100 font-bold text-rose-900">Wednesday (Wed)</td><td class="p-2 text-center border-b border-pink-100 font-bold text-rose-900">7 emails</td></tr>
+                <tr><td class="p-2 border-b border-pink-100">Tuesday (Tue)</td><td class="p-2 text-center border-b border-pink-100 font-bold">1 email</td></tr>
+                <tr><td class="p-2 border-b border-pink-100">Monday (Mon 10/2)</td><td class="p-2 text-center border-b border-pink-100 font-bold">2 emails</td></tr>
+                <tr><td class="p-2">Thursday (Thu 9/28)</td><td class="p-2 text-center font-bold">1 email</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) Monday" },
+          { val: "2", label: "(2) Thursday" },
+          { val: "3", label: "(3) Tuesday" },
+          { val: "4", label: "(4) Wednesday" }
+        ],
+        correct: ["4"],
+        explanation: "इनबॉक्समधील तारखा/वारांनुसार <strong>बुधवारी (Wednesday)</strong> सर्वात जास्त म्हणजे 7 ईमेल्स आले आहेत."
+      },
+      {
+        id: 18,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Web Page)",
+        multi: false,
+        text: "Anagha got less marks in English in S.S.C Examination. She wants to verify it. To verify the marks, where will Anagha click?",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-300 rounded-xl p-3 text-xs">
+            <div class="bg-[#2c1623] text-white font-bold px-3 py-1.5 rounded-t-lg">
+              Maharashtra State Board of Secondary & Higher Secondary Education, Pune
+            </div>
+            <div class="flex flex-wrap gap-1.5 p-2 bg-pink-50 border-x border-b border-pink-200">
+              <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">HOME</span>
+              <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">DOWNLOADS</span>
+              <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">NOTIFICATIONS</span>
+              <span class="bg-white border border-gray-300 px-2 py-0.5 rounded">STATISTICS</span>
+              <span class="bg-yellow-100 border border-yellow-500 px-2 py-0.5 rounded font-bold text-rose-900">e MARKSHEET (Online Verification of statement of marks)</span>
+            </div>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) e marksheet" },
+          { val: "2", label: "(2) downloads" },
+          { val: "3", label: "(3) notifications" },
+          { val: "4", label: "(4) statistics" }
+        ],
+        correct: ["1"],
+        explanation: "वेबपेजवर <strong>e marksheet</strong> या पर्यायाखाली 'Online Verification of statement of marks' असे स्पष्ट लिहिले आहे."
+      },
+      {
+        id: 19,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Note / Inference)",
+        multi: false,
+        text: "By reading this note we can say that Om and Adi's Daddy is ________.",
+        extraHtml: `
+          <div class="my-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 text-sm text-[#2c1623] italic">
+            <p class="font-bold not-italic mb-1">For OM and Adi,</p>
+            I shall not be able to pick you up after school today. Catch the bus home. Be careful when you cross the road. 'Look before you leap' Remember, 'Haste makes waste'.<br>
+            <span class="font-bold not-italic block mt-1">— Your Dad.</span>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) strict" },
+          { val: "2", label: "(2) brave" },
+          { val: "3", label: "(3) caring" },
+          { val: "4", label: "(4) strong" }
+        ],
+        correct: ["3"],
+        explanation: "वडील मुलांना रस्ता ओलांडताना काळजी घ्यायला सांगतात आणि म्हणींद्वारे सुरक्षिततेचा सल्ला देतात. यावरून ते <strong>काळजी घेणारे (caring)</strong> आहेत हे दिसून येते."
+      },
+      {
+        id: 20,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Passage - Pearls)",
+        multi: true,
+        text: "Complete the web by choosing TWO correct options.",
+        extraHtml: `
+          <div class="my-3 bg-white border border-pink-300 rounded-xl p-4 text-sm text-[#1f111c] leading-relaxed">
+            <p class="font-bold text-rose-900 mb-1">📖 Passage (Q. 20 to 22):</p>
+            Pearls are as valuable as other jewels but there is difference between pearls and other gemstones like diamonds, rubies, emeralds and sapphires. We get diamonds and other gemstones from rocks in mines. They are minerals. We get pearls from living creatures known as oysters. They are kind of shell fish. They lie in water. An oyster has a soft body. It is protected by a shell made of two parts can open and close. When an oyster faces a danger, the shell closes up tightly. Pearls oysters are found in many parts of the world, mostly in seas, and even in some lakes and rivers. The Persian Gulf is specially known for its beautiful natural pearls.
+            <div class="mt-3 flex flex-wrap justify-center items-center gap-2 text-xs font-bold">
+              <span class="border border-[#2c1623] px-2.5 py-1 rounded">diamonds</span>
+              <span class="border border-[#2c1623] px-2.5 py-1 rounded">sapphire</span>
+              <span class="border-2 border-rose-600 bg-yellow-100 px-3 py-1 rounded text-rose-900">?</span>
+              <span class="border border-[#2c1623] px-2.5 py-1 rounded">rubies</span>
+              <span class="border border-[#2c1623] px-2.5 py-1 rounded">emeralds</span>
+            </div>
+          </div>
+        `,
+        options: [
+          { val: "1", label: "(1) oyster" },
+          { val: "2", label: "(2) gemstones" },
+          { val: "3", label: "(3) minerals" },
+          { val: "4", label: "(4) creatures" }
+        ],
+        correct: ["2", "3"],
+        explanation: "उताऱ्यानुसार diamonds, rubies, emeralds आणि sapphires हे सर्व <strong>gemstones</strong> (रत्ने) व <strong>minerals</strong> (खनिजे) आहेत."
+      },
+      {
+        id: 21,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Passage - Pearls)",
+        multi: false,
+        text: "Where can we get beautiful natural pearls?",
+        options: [
+          { val: "1", label: "(1) America" },
+          { val: "2", label: "(2) Water falls" },
+          { val: "3", label: "(3) Shops" },
+          { val: "4", label: "(4) Persian Gulf" }
+        ],
+        correct: ["4"],
+        explanation: "उताऱ्यातील शेवटच्या वाक्यात म्हटले आहे: 'The <strong>Persian Gulf</strong> is specially known for its beautiful natural pearls.'"
+      },
+      {
+        id: 22,
+        category: "Reading Comprehension",
+        topic: "Reading Comprehension (Passage - Pearls)",
+        multi: false,
+        text: "How is the oyster protected?",
+        options: [
+          { val: "1", label: "(1) by the sea" },
+          { val: "2", label: "(2) by a shell" },
+          { val: "3", label: "(3) by the pearls" },
+          { val: "4", label: "(4) by the people" }
+        ],
+        correct: ["2"],
+        explanation: "उताऱ्यानुसार: 'It is protected <strong>by a shell</strong> made of two parts...'"
+      },
+      {
+        id: 23,
+        category: "Vocabulary",
+        topic: "Vocabulary & Inference (Profession)",
+        multi: false,
+        text: "Manoj is good at slicing, cutting or chopping fruits and vegetables, preparing tasty salads, sifting grain or flour, and shelling peas. He can become a good ________.",
+        options: [
+          { val: "1", label: "(1) vegetable vendor" },
+          { val: "2", label: "(2) shop keeper" },
+          { val: "3", label: "(3) waiter" },
+          { val: "4", label: "(4) chef" }
+        ],
+        correct: ["4"],
+        explanation: "भाज्या चिरणे, सलाड बनवणे, पीठ चाळणे ही सर्व कौशल्ये <strong>आचाऱ्याची (chef)</strong> आहेत."
+      },
+      {
+        id: 24,
+        category: "Vocabulary",
+        topic: "Vocabulary (Antonyms / Opposite Words)",
+        multi: false,
+        text: "Which pair is NOT the pair of opposite words?",
+        options: [
+          { val: "1", label: "(1) wild - tame" },
+          { val: "2", label: "(2) gather - disperse" },
+          { val: "3", label: "(3) astonish - surprise" },
+          { val: "4", label: "(4) agree - disagree" }
+        ],
+        correct: ["3"],
+        explanation: "<strong>'astonish'</strong> आणि <strong>'surprise'</strong> या दोन्ही शब्दांचा अर्थ 'आश्चर्यचकित होणे' असा समान होतो (Synonyms), ते विरुद्धार्थी नाहीत."
+      },
+      {
+        id: 25,
+        category: "Vocabulary",
+        topic: "Vocabulary (Homophones)",
+        multi: false,
+        text: "Read the sentence and choose the correct alternative: He has gone outside to find a ________ as he wanted to throw a ________.",
+        options: [
+          { val: "1", label: "(1) been, bin" },
+          { val: "2", label: "(2) bin, bean" },
+          { val: "3", label: "(3) bean, bin" },
+          { val: "4", label: "(4) bin, been" }
+        ],
+        correct: ["2"],
+        explanation: "<strong>'bin'</strong> म्हणजे कचरापेटी (dustbin) आणि <strong>'bean'</strong> म्हणजे घेवडा/बी (ज्याला फेकायचे आहे)."
+      }
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+    const answeredCountEl = document.getElementById("answeredCount");
+    const validationMsg = document.getElementById("validationMsg");
+
+    // Render all 25 questions
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+      questions.forEach((q) => {
+        const inputType = q.multi ? "checkbox" : "radio";
+        const badge = q.multi
+          ? `<span class="ml-2 inline-block bg-amber-100 text-amber-900 border border-amber-400 text-xs font-bold px-2.5 py-0.5 rounded-full">Choose TWO options</span>`
+          : "";
+
+        const optionsHtml = q.options
+          .map(
+            (opt) => `
+            <label class="option-label flex items-center gap-3 p-3 rounded-xl border border-pink-200 bg-white cursor-pointer">
+              <input type="${inputType}" name="q${q.id}" value="${opt.val}" class="w-4 h-4 accent-pink-600 flex-shrink-0" />
+              <span class="text-sm sm:text-base text-[#1f111c]">${opt.label}</span>
+            </label>
+          `
+          )
+          .join("");
+
+        const card = document.createElement("div");
+        card.className = "pink-card rounded-2xl shadow-sm p-4 sm:p-6";
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-rose-800 bg-pink-100 px-2.5 py-0.5 rounded-md border border-pink-200">
+              Q. ${q.id} • ${q.category}
+            </span>
+            <span class="text-xs font-semibold text-[#5c2d45]">2 Marks</span>
+          </div>
+          <p class="text-sm sm:text-base font-bold text-[#1a1a2e] leading-snug">
+            ${q.text} ${badge}
+          </p>
+          ${q.extraHtml || ""}
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${optionsHtml}
+          </div>
+        `;
+        questionsContainer.appendChild(card);
+      });
+
+      // Track answered count and enforce max 2 checkboxes for multi-select questions
+      questionsContainer.addEventListener("change", (e) => {
+        if (e.target.type === "checkbox") {
+          const name = e.target.name;
+          const checked = questionsContainer.querySelectorAll(`input[name="${name}"]:checked`);
+          if (checked.length > 2) {
+            e.target.checked = false;
+            showValidation("You can select only TWO options for this question. (या प्रश्नासाठी फक्त दोनच पर्याय निवडता येतील.)");
+            setTimeout(() => validationMsg.classList.add("hidden"), 2500);
+          }
+        }
+        updateAnsweredCount();
+      });
+    }
+
+    function updateAnsweredCount() {
+      let count = 0;
+      questions.forEach((q) => {
+        const checked = document.querySelectorAll(`input[name="q${q.id}"]:checked`);
+        if (checked.length > 0) count++;
+      });
+      answeredCountEl.textContent = count;
+    }
+
+    function showValidation(msg) {
+      validationMsg.textContent = msg;
+      validationMsg.classList.remove("hidden");
+      validationMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // Handle Submit
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const name = document.getElementById("studentName").value.trim();
+      const div = document.getElementById("studentDivision").value.trim();
+
+      if (!name || !div) {
+        showValidation("कृपया सबमिट करण्यापूर्वी तुमचे नाव (Student's Name) आणि तुकडी (Division) लिहा.");
+        return;
+      }
+      validationMsg.classList.add("hidden");
+
+      let totalScore = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      const stats = {
+        Grammar: { correct: 0, total: 0 },
+        Vocabulary: { correct: 0, total: 0 },
+        "Reading Comprehension": { correct: 0, total: 0 }
+      };
+
+      const reviewHtml = [];
+
+      questions.forEach((q) => {
+        stats[q.category].total += 1;
+        const selectedEls = Array.from(document.querySelectorAll(`input[name="q${q.id}"]:checked`));
+        const selectedVals = selectedEls.map((el) => el.value).sort();
+        const correctVals = [...q.correct].sort();
+
+        const isCorrect =
+          selectedVals.length === correctVals.length &&
+          selectedVals.every((val, idx) => val === correctVals[idx]);
+
+        if (isCorrect) {
+          totalScore += 2;
+          correctCount += 1;
+          stats[q.category].correct += 1;
+        } else {
+          wrongCount += 1;
+        }
+
+        const selectedLabels =
+          selectedVals.length > 0
+            ? selectedVals.map((v) => q.options.find((o) => o.val === v)?.label).join(" & ")
+            : "Not Attempted (सोडवले नाही)";
+        const correctLabels = correctVals
+          .map((v) => q.options.find((o) => o.val === v)?.label)
+          .join(" & ");
+
+        reviewHtml.push(`
+          <div class="rounded-xl p-4 border ${isCorrect ? "bg-emerald-50 border-emerald-300" : "bg-rose-50 border-rose-300"}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="font-bold text-sm text-[#1a1a2e]">Q. ${q.id} — ${q.topic}</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${isCorrect ? "bg-emerald-200 text-emerald-900" : "bg-rose-200 text-rose-900"}">
+                ${isCorrect ? "✔ Correct (+2)" : "✘ Wrong (0)"}
+              </span>
+            </div>
+            <p class="text-sm text-[#1f111c] font-medium mb-2">${q.text}</p>
+            <div class="text-xs sm:text-sm space-y-1">
+              <p><strong>Your Answer:</strong> <span class="${isCorrect ? "text-emerald-800 font-bold" : "text-rose-800 font-bold"}">${selectedLabels}</span></p>
+              ${!isCorrect ? `<p><strong>Correct Answer:</strong> <span class="text-emerald-800 font-bold">${correctLabels}</span></p>` : ""}
+              <p class="mt-2 bg-white/80 p-2.5 rounded-lg border border-pink-200 text-[#2c1623]">
+                <strong>स्पष्टीकरण:</strong> ${q.explanation}
+              </p>
+            </div>
+          </div>
+        `);
+      });
+
+      // Populate Dashboard
+      document.getElementById("resName").textContent = name;
+      document.getElementById("resDiv").textContent = div;
+      document.getElementById("resScore").textContent = totalScore;
+      document.getElementById("resPercent").textContent = Math.round((totalScore / 50) * 100);
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resWrong").textContent = wrongCount;
+
+      // Render Topic Bars & Weak Topic Analysis
+      const topicBarsContainer = document.getElementById("topicBarsContainer");
+      topicBarsContainer.innerHTML = "";
+      const weakTopics = [];
+
+      Object.keys(stats).forEach((cat) => {
+        const { correct, total } = stats[cat];
+        const pct = Math.round((correct / total) * 100);
+        const isWeak = pct < 60;
+        if (isWeak) weakTopics.push({ cat, pct });
+
+        const barColor = pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-amber-500" : "bg-rose-600";
+        const badgeText = pct >= 80 ? "Strong (उत्तम)" : pct >= 60 ? "Average (मध्यम)" : "Weak (सराव आवश्यक)";
+        const badgeClass = pct >= 80 ? "bg-emerald-100 text-emerald-900" : pct >= 60 ? "bg-amber-100 text-amber-900" : "bg-rose-100 text-rose-900";
+
+        topicBarsContainer.innerHTML += `
+          <div>
+            <div class="flex flex-wrap justify-between items-center text-sm font-bold text-[#1a1a2e] mb-1">
+              <span>${cat} (${correct}/${total} correct — ${correct * 2}/${total * 2} marks)</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full ${badgeClass}">${pct}% • ${badgeText}</span>
+            </div>
+            <div class="w-full h-4 bg-pink-200 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} transition-all duration-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const weakTopicBox = document.getElementById("weakTopicBox");
+      if (weakTopics.length > 0) {
+        const listNames = weakTopics.map((w) => `<strong>${w.cat} (${w.pct}%)</strong>`).join(", ");
+        weakTopicBox.className = "mt-5 rounded-xl p-4 border-2 bg-rose-50 border-rose-400 text-rose-950";
+        weakTopicBox.innerHTML = `
+          <h4 class="font-extrabold text-base mb-1">⚠️ Focus Areas / Weak Topics (कोणत्या टॉपिकवर भर द्यावा?):</h4>
+          <p class="text-sm">
+            You scored below 60% in: ${listNames}. Please revise and practice more questions from these topic(s).
+          </p>
+          <p class="text-sm mt-1 font-semibold">
+            मराठी सूचना: तुम्ही ${listNames} या टॉपिकमध्ये कमकुवत (Weak) आहात. त्यामुळे पुढील परीक्षेसाठी या टॉपिकचा जास्त सराव करा.
+          </p>
+        `;
+      } else {
+        weakTopicBox.className = "mt-5 rounded-xl p-4 border-2 bg-emerald-50 border-emerald-400 text-emerald-950";
+        weakTopicBox.innerHTML = `
+          <h4 class="font-extrabold text-base mb-1">🎉 Great Job! (अभिनंदन!)</h4>
+          <p class="text-sm">
+            You scored 60% or above in all topics! Keep practicing to achieve 100%.
+          </p>
+          <p class="text-sm mt-1 font-semibold">
+            तुम्ही सर्व टॉपिकमध्ये चांगली कामगिरी केली आहे. असाच सराव सुरू ठेवा!
+          </p>
+        `;
+      }
+
+      document.getElementById("reviewContainer").innerHTML = reviewHtml.join("");
+
+      // Toggle views
+      document.getElementById("quizForm").classList.add("hidden");
+      document.getElementById("instructions-box").classList.add("hidden");
+      document.getElementById("resultsSection").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Retake Test
+    document.getElementById("retakeBtn").addEventListener("click", () => {
+      document.getElementById("quizForm").reset();
+      updateAnsweredCount();
+      document.getElementById("resultsSection").classList.add("hidden");
+      document.getElementById("quizForm").classList.remove("hidden");
+      document.getElementById("instructions-box").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
